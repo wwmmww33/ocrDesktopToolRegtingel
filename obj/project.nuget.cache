@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "9wd/3NzRREs=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\PC\\Desktop\\ocrChrome\\OCRSnip\\OCRSnip.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\PC\\.nuget\\packages\\system.reflection.emit\\4.7.0\\system.reflection.emit.4.7.0.nupkg.sha512",
+    "C:\\Users\\PC\\.nuget\\packages\\tesseract\\5.2.0\\tesseract.5.2.0.nupkg.sha512"
+  ],
+  "logs": []
+}
