@@ -10,22 +10,40 @@ public partial class Form1 : Form
             "العربية",
             "الإنجليزية"
         });
-        cmbLanguage.SelectedIndex = 0;
+        cmbLanguage.SelectedIndex = 1;
     }
 
-    private void btnSelectArea_Click(object? sender, EventArgs e)
+    private async void btnSelectArea_Click(object? sender, EventArgs e)
     {
-        var rect = SnippingForm.Snip();
-        if (rect.HasValue && rect.Value.Width > 0 && rect.Value.Height > 0)
+        var oldOpacity = Opacity;
+        var oldState = WindowState;
+        Hide();
+        Opacity = 0;
+        WindowState = FormWindowState.Minimized;
+        Application.DoEvents();
+        await Task.Delay(150);
+        try
         {
-            using var bmp = new Bitmap(rect.Value.Width, rect.Value.Height);
-            using (var g = Graphics.FromImage(bmp))
+            var rect = SnippingForm.Snip();
+            if (rect.HasValue && rect.Value.Width > 0 && rect.Value.Height > 0)
             {
-                g.CopyFromScreen(rect.Value.Location, Point.Empty, rect.Value.Size);
+                using var bmp = new Bitmap(rect.Value.Width, rect.Value.Height);
+                using (var g = Graphics.FromImage(bmp))
+                {
+                    g.CopyFromScreen(rect.Value.Location, Point.Empty, rect.Value.Size);
+                }
+                string text = PerformOcr(bmp);
+                txtResult.Text = text;
+                try { Clipboard.SetText(text ?? string.Empty); } catch { }
             }
-            string text = PerformOcr(bmp);
-            txtResult.Text = text;
-            try { Clipboard.SetText(text ?? string.Empty); } catch { }
+        }
+        finally
+        {
+            Opacity = oldOpacity;
+            Show();
+            WindowState = FormWindowState.Normal;
+            Activate();
+            BringToFront();
         }
     }
 

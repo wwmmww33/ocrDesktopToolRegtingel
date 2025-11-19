@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("OCRSnip")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+21c99f25144aabf983d5b43017e13bbde58aa5ad")]
 [assembly: System.Reflection.AssemblyProductAttribute("OCRSnip")]
 [assembly: System.Reflection.AssemblyTitleAttribute("OCRSnip")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
