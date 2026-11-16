@@ -16,6 +16,10 @@ public sealed class OcrService : IDisposable
     private const long MaxPixels = 24_000_000;
     private static readonly Regex ExtraBlankLines = new(@"\n{3,}", RegexOptions.Compiled);
 
+    // Invisible bidi controls (LRM/RLM, embeddings/overrides, isolates) that Tesseract
+    // wraps around Latin words in Arabic text; they break search/paste in other apps.
+    private static readonly Regex BidiMarks = new("[‎‏؜‪-‮⁦-⁩]", RegexOptions.Compiled);
+
     private readonly string _dataPath;
     private readonly Dictionary<string, TesseractEngine> _engines = new();
     private readonly object _gate = new();
@@ -90,6 +94,7 @@ public sealed class OcrService : IDisposable
     internal static string Clean(string? text)
     {
         if (string.IsNullOrWhiteSpace(text)) return string.Empty;
+        text = BidiMarks.Replace(text, "");
         var lines = text.Replace("\r\n", "\n").Replace('\r', '\n').Split('\n').Select(l => l.TrimEnd());
         return ExtraBlankLines.Replace(string.Join('\n', lines), "\n\n").Trim();
     }
